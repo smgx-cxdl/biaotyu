@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>文件中转</title>
+<style>
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f4f5f7; margin: 0; padding: 40px 16px; color: #222; }
+  .box { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+  .name { font-size: 15px; word-break: break-all; }
+  .status { font-size: 12px; color: #999; margin-top: 2px; }
+  .status.ok { color: #2e8b57; }
+  .status.no { color: #c0392b; }
+  a.btn { background: #2563eb; color: #fff; border-radius: 6px; padding: 8px 14px; font-size: 14px; text-decoration: none; white-space: nowrap; margin-left: 12px; }
+  a.btn.disabled { background: #bbb; pointer-events: none; }
+  .tip { font-size: 12px; color: #888; margin-top: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>文件下载</h1>
+
+  <!-- 文件名要和仓库里上传的一致；要改名就同时改 href 和 download 和显示的名字 -->
+  <div class="row">
+    <div><div class="name">biao1.xlsx</div><div class="status">点右侧按钮下载</div></div>
+    <a class="btn" href="biao1.xlsx" download="biao1.xlsx">下载</a>
+  </div>
+  <div class="row">
+    <div><div class="name">biao2.xlsx</div><div class="status">点右侧按钮下载</div></div>
+    <a class="btn" href="biao2.xlsx" download="biao2.xlsx">下载</a>
+  </div>
+
+  <div class="tip">下载完成后，请到「下载」文件夹手动删除文件，并清空回收站。</div>
+</div>
+
+<script>
+// 增强：检查文件是否已上传（脚本失效也不影响上面的下载按钮）
+document.querySelectorAll(".row").forEach(function (row) {
+  var a = row.querySelector("a");
+  var st = row.querySelector(".status");
+  fetch(a.getAttribute("href"), { method: "HEAD", cache: "no-store" }).then(function (r) {
+    if (r.ok) { st.textContent = "可下载"; st.className = "status ok"; }
+    else { st.textContent = "未找到（还没上传、已删除或未生效）"; st.className = "status no"; a.className = "btn disabled"; }
+  }).catch(function () {});
+});
+</script>
+</body>
+</html>
